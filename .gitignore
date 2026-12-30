@@ -1,0 +1,5 @@
+# dados gravados das sessoes e configuracao local (IP do console)
+dados/
+config.json
+__pycache__/
+*.pyc

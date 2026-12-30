@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GT Race Engineer: engenheiro de corrida para Gran Turismo 7</title>
+<style>
+  :root {
+    --fundo: #0e1013; --painel: #171a1f; --linha: #2a2f37;
+    --texto: #e8eaed; --suave: #9aa1ab; --destaque: #ff3b30; --ok: #34c759; --aviso: #ffcc00;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto);
+         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--texto); text-decoration-color: var(--destaque); text-underline-offset: 3px; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 72px 0 48px; border-bottom: 1px solid var(--linha);
+           background: linear-gradient(180deg, #1a0d0c 0%, var(--fundo) 100%); }
+  .tag { display: inline-block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+         color: var(--destaque); font-weight: 700; margin-bottom: 12px; }
+  h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.05; margin: 0 0 16px; letter-spacing: -.02em; }
+  .lead { font-size: 20px; color: var(--suave); max-width: 640px; margin: 0 0 28px; }
+  .botoes { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { padding: 12px 20px; border-radius: 8px; font-weight: 600; text-decoration: none;
+         border: 1px solid var(--linha); background: var(--painel); }
+  .btn.primario { background: var(--destaque); border-color: var(--destaque); color: #fff; }
+  section { padding: 48px 0; border-bottom: 1px solid var(--linha); }
+  h2 { font-size: 26px; margin: 0 0 20px; letter-spacing: -.01em; }
+  .radio { background: var(--painel); border: 1px solid var(--linha); border-left: 4px solid var(--destaque);
+           border-radius: 8px; padding: 20px 24px; font-family: ui-monospace, Consolas, monospace; font-size: 15px; }
+  .radio p { margin: 6px 0; }
+  .radio .quem { color: var(--destaque); font-weight: 700; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: var(--painel); border: 1px solid var(--linha); border-radius: 10px; padding: 20px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0; color: var(--suave); font-size: 15px; }
+  .fluxo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 600; }
+  .fluxo span.no { background: var(--painel); border: 1px solid var(--linha); border-radius: 8px; padding: 10px 14px; }
+  .fluxo span.seta { color: var(--destaque); }
+  ol.passos { padding-left: 22px; } ol.passos li { margin-bottom: 10px; }
+  code { background: var(--painel); border: 1px solid var(--linha); border-radius: 4px; padding: 1px 6px; font-size: 15px; }
+  .status { list-style: none; padding: 0; margin: 0; }
+  .status li { padding: 8px 0; border-bottom: 1px dashed var(--linha); }
+  .status b.ok { color: var(--ok); } .status b.aviso { color: var(--aviso); }
+  footer { padding: 32px 0 56px; color: var(--suave); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="tag">Gran Turismo 7 · PS4 / PS5</div>
+    <h1>GT Race Engineer</h1>
+    <p class="lead">Um engenheiro de corrida no seu ouvido. Ele lê a telemetria do GT7 pelo Wi-Fi, fala com você durante a corrida e guarda cada volta para você evoluir.</p>
+    <div class="botoes">
+      <a class="btn primario" href="https://github.com/schneiderweisse/GT-race-engineer/archive/refs/heads/main.zip">Baixar (Windows)</a>
+      <a class="btn" href="https://github.com/schneiderweisse/GT-race-engineer">Ver no GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>No rádio, durante a corrida</h2>
+    <div class="radio">
+      <p><span class="quem">ENG ›</span> Volta 3, 1 minuto e 32,1. Melhor volta! 4 décimos mais rápido.</p>
+      <p><span class="quem">ENG ›</span> Combustível para 6 voltas.</p>
+      <p><span class="quem">ENG ›</span> Pneu dianteiro esquerdo quente, 104 graus.</p>
+      <p><span class="quem">ENG ›</span> Última volta! Traz pra casa.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <div class="fluxo">
+      <span class="no">PS4 / PS5 com GT7</span><span class="seta">→ Wi-Fi →</span>
+      <span class="no">Laptop com o GT Race Engineer</span><span class="seta">→</span>
+      <span class="no">Calls por voz + arquivos das voltas</span>
+    </div>
+    <p style="color:var(--suave);margin-top:20px">O GT7 envia os dados do carro pela rede, cerca de 60 vezes por segundo. O programa recebe esses dados no laptop, fala com você na hora certa e grava tudo em planilhas (CSV) que abrem no Excel.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>O que ele faz</h2>
+    <div class="grade">
+      <div class="card"><h3>⏱ Tempo de volta</h3><p>Anuncia cada volta e a diferença para a sua melhor volta da sessão.</p></div>
+      <div class="card"><h3>⛽ Combustível</h3><p>Calcula o consumo médio e diz para quantas voltas ainda dá.</p></div>
+      <div class="card"><h3>🔥 Pneus</h3><p>Avisa quando algum pneu passa do limite de temperatura.</p></div>
+      <div class="card"><h3>💾 Histórico</h3><p>Grava cada volta inteira: velocidade, freio, acelerador, marcha, pneus e traçado.</p></div>
+      <div class="card"><h3>🧪 Simulador</h3><p>Dá para testar tudo sem o console, com um GT7 de mentira.</p></div>
+      <div class="card"><h3>🇧🇷 Em português</h3><p>Voz, mensagens e documentação em português.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Começar em 4 passos</h2>
+    <ol class="passos">
+      <li>Instale o <a href="https://www.python.org/downloads/">Python</a> e <b>marque "Add python.exe to PATH"</b>.</li>
+      <li>Baixe e descompacte o projeto, depois dê dois cliques em <code>INSTALAR.bat</code>.</li>
+      <li>Teste sem o console: dê dois cliques em <code>TESTAR.bat</code>.</li>
+      <li>Com o PS4 e o laptop no mesmo Wi-Fi, abra o GT7 e dê dois cliques em <code>INICIAR.bat</code>.</li>
+    </ol>
+    <p style="color:var(--suave)">Guia completo e solução de problemas no <a href="https://github.com/schneiderweisse/GT-race-engineer/blob/main/LEIA-ME.txt">LEIA-ME.txt</a>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Status do projeto: v0.1</h2>
+    <ul class="status">
+      <li><b class="ok">✓</b> Telemetria, gravação das voltas e calls funcionando com o simulador</li>
+      <li><b class="aviso">!</b> Ainda não testado com um PS4 real nem com a voz do Windows</li>
+      <li><b class="aviso">→</b> Próximos passos: delta ao vivo, setores, detecção automática da pista e relatório de análise</li>
+    </ul>
+    <p style="margin-top:24px">
+      <a href="https://github.com/schneiderweisse/GT-race-engineer/blob/main/docs/OBJETIVOS.md">Objetivos</a> ·
+      <a href="https://github.com/schneiderweisse/GT-race-engineer/blob/main/docs/DESENVOLVIMENTO.md">Desenvolvimento</a> ·
+      <a href="https://github.com/schneiderweisse/GT-race-engineer/blob/main/docs/TELEMETRIA.md">Detalhes da telemetria</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Projeto de fã, sem ligação com a Sony Interactive Entertainment ou a Polyphony Digital. "Gran Turismo" é marca de seus respectivos donos. O programa apenas lê os dados que o próprio jogo envia pela rede.
+  </div>
+</footer>
+
+</body>
+</html>

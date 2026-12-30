@@ -1,0 +1,59 @@
+ENGENHEIRO DE CORRIDA - GRAN TURISMO 7
+======================================
+
+O QUE ELE FAZ
+- Recebe a telemetria do GT7 pelo Wi-Fi enquanto voce joga.
+- Fala com voce (voz em portugues): tempo de cada volta, diferenca para a
+  sua melhor, combustivel restante, pneu superaquecendo, ultima volta.
+- Salva tudo na pasta "dados":
+    dados\historico.csv                -> todas as voltas que voce ja fez
+    dados\<data>_<sessao>\resumo.csv   -> as voltas daquela sessao
+    dados\<data>_<sessao>\volta_03.csv -> a volta 3 inteira, 60 vezes por
+                                          segundo (velocidade, freio,
+                                          acelerador, marcha, pneus...)
+  Esses arquivos abrem no Excel. Para analise, mande para o Claude.
+
+1) INSTALAR (uma vez so)
+  a. Instale o Python: https://www.python.org/downloads/
+     IMPORTANTE: na primeira tela marque "Add python.exe to PATH".
+  b. De dois cliques em INSTALAR.bat.
+
+2) TESTAR SEM O PS4
+  De dois cliques em TESTAR.bat. Abre uma janela "Simulador GT7" que finge
+  ser o jogo. Em uns 20 segundos o engenheiro deve falar o tempo da volta.
+  Se o Windows perguntar sobre o Firewall, clique em "Permitir acesso".
+  Se a voz sair em ingles ou nao sair, veja "PROBLEMAS" abaixo.
+
+3) USAR COM O GT7
+  a. PS4 e laptop no MESMO Wi-Fi (a mesma rede, nao a rede "convidado").
+  b. No PS4: Configuracoes > Rede > Ver status da conexao. Anote o
+     "Endereco IP" (ex: 192.168.0.15).
+  c. Abra o GT7 e entre numa pista.
+  d. De dois cliques em INICIAR.bat. Na primeira vez ele pede o IP do PS4
+     (depois ele lembra). Depois pede um nome para a sessao, por exemplo
+     "Interlagos Gr3" - o jogo nao informa a pista, entao esse nome ajuda
+     a organizar.
+  e. Quando aparecer "Recebendo telemetria do GT7!", e so pilotar.
+  Para encerrar: Ctrl+C ou feche a janela.
+
+PROBLEMAS
+- Fica em "Aguardando dados do GT7...":
+    * Confira o IP do PS4 (ele pode mudar quando o PS4 reinicia).
+      Para trocar, apague o arquivo config.json e abra de novo.
+    * No Windows: Configuracoes > Rede e Internet > Wi-Fi > (sua rede) >
+      Tipo de perfil de rede: "Privada". Em rede "Publica" o Firewall
+      bloqueia os dados.
+    * O GT7 precisa estar aberto (no menu ja serve para conectar; os dados
+      de volta so aparecem pilotando).
+- Voz em ingles: Configuracoes > Hora e idioma > Idioma e regiao >
+  Adicionar idioma > Portugues (Brasil), com "Conversao de texto em fala".
+  Depois reinicie o laptop.
+- Sem voz nenhuma: os avisos aparecem escritos na tela como [ENGENHEIRO].
+- Aviso de pneu muito cedo/tarde: abra pelo terminal com
+    py gt7_engenheiro.py --limite-pneu 95
+- Wi-Fi as vezes perde pacotes; um engasgo ou outro e normal.
+
+LIMITES DO JOGO
+- Os tempos antigos que ja estao salvos dentro do GT7 nao saem do jogo.
+  O registro comeca a partir de agora.
+- O GT7 nao manda dados dos outros carros (sem gap para frente/tras).
