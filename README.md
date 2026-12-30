@@ -73,6 +73,7 @@ py gt7_engenheiro.py --limite-pneu 95      # temperatura do aviso de pneu (°C)
 | [`docs/OBJETIVOS.md`](docs/OBJETIVOS.md) | Por que o projeto existe e onde ele quer chegar |
 | [`docs/DESENVOLVIMENTO.md`](docs/DESENVOLVIMENTO.md) | O que já foi feito, status e próximos passos |
 | [`docs/TELEMETRIA.md`](docs/TELEMETRIA.md) | Detalhes técnicos do protocolo de telemetria do GT7 |
+| [`docs/FONTES_DE_DADOS.md`](docs/FONTES_DE_DADOS.md) | Fontes públicas de dados sobre telemetria, carros e pistas |
 
 ## Créditos
 

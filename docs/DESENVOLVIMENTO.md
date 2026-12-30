@@ -61,3 +61,4 @@ Registro do que já foi feito, do status atual e dos próximos passos.
 - **Por que no laptop, e não na nuvem:** as calls precisam sair na hora, então o programa roda no laptop, junto do console. A análise mais pesada pode ser feita depois, com os arquivos CSV.
 - **Wi-Fi:** os dados chegam por UDP, que pode perder pacotes no Wi-Fi. Por isso o programa limita os saltos de tempo ao calcular a distância e usa o tempo oficial do jogo para cada volta.
 - **Detalhes do protocolo:** [TELEMETRIA.md](TELEMETRIA.md).
+- **Fontes de dados externas** (carros, pistas, replays, pacotes novos): [FONTES_DE_DADOS.md](FONTES_DE_DADOS.md).
